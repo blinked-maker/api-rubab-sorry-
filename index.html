@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For API Rubab ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080611;
+ color:white;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;pointer-events:none}
+.star{
+ position:absolute;width:3px;height:3px;border-radius:50%;
+ background:#f6a6df;box-shadow:0 0 10px #ec71c9;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{to{opacity:.15;transform:scale(.5)}}
+.scene{
+ display:none;position:relative;z-index:1;
+ min-height:100vh;padding:25px 16px;
+ align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+}
+.scene.active{display:flex}
+h1{color:#f3a1d8;text-shadow:0 0 20px #d34caa}
+p{line-height:1.9}
+button{
+ background:linear-gradient(135deg,#40153d,#170f2c);
+ color:white;border:1px solid #e99ad5;
+ border-radius:30px;padding:13px 28px;
+ margin:10px;font-size:16px;
+ box-shadow:0 0 15px #a43c91;cursor:pointer;
+}
+.card{
+ width:min(100%,650px);padding:25px;
+ background:rgba(28,16,38,.94);
+ border:1px solid #a75a9b;border-radius:20px;
+ box-shadow:0 0 25px #64265f;
+}
+.message{
+ white-space:pre-line;text-align:left;
+ line-height:1.9;font-size:16px;
+ max-height:65vh;overflow-y:auto;
+}
+.urdu{
+ direction:rtl;text-align:center;
+ font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;
+ font-size:21px;line-height:2.2;
+}
+.heart{
+ font-size:100px;
+ filter:drop-shadow(0 0 20px #f45bbd);
+ animation:beat 1s infinite;
+}
+@keyframes beat{50%{transform:scale(1.15)}}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;width:min(100%,600px);
+}
+.grid button{margin:0;border-radius:15px}
+.small{color:#d7b6d5;font-size:14px}
+#canvas{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:5;
+}
+#particleName{
+ font-size:clamp(35px,9vw,65px);
+ color:#ffd0ed;letter-spacing:5px;
+ text-shadow:0 0 25px #ed67c1;
+}
+@media(max-width:420px){
+ .urdu{font-size:19px}
+ .message{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<canvas id="canvas"></canvas>
+
+<audio id="music" loop preload="auto">
+ <source src="./Alvida%20Alvida%20(From%20_Dar-E-Nijaat_)(M4A_128K).m4a" type="audio/mp4">
+</audio>
+
+<section class="scene active" id="intro">
+ <h1 style="font-size:55px">SORRY</h1>
+ <div class="heart">♡</div>
+ <h2>I am sorry API</h2>
+ <p>You are very important to me.</p>
+ <button onclick="start()">API PLZ OPEN IT</button>
+ <p class="small">Please tap to open</p>
+</section>
+
+<section class="scene" id="poetry">
+ <div class="card">
+  <h1>API ❤️</h1>
+  <p>کچھ باتیں دل میں رہ جاتی ہیں، کچھ لفظ کبھی کہے نہیں جاتے…</p>
+  <p class="small">A few words from my heart.</p>
+ </div>
+ <button onclick="showMenu()">NEXT</button>
+</section>
+
+<section class="scene" id="menu">
+ <h1>My Unspoken Words</h1>
+ <p>API, har box mein meri kuch baatein hain.</p>
+ <div class="grid" id="buttons"></div>
+ <button onclick="showScene('ending')">NEXT</button>
+</section>
+
+<section class="scene" id="viewer">
+ <div class="card">
+  <h2 id="boxTitle"></h2>
+  <div class="message" id="boxText"></div>
+ </div>
+ <button onclick="showMenu()">BACK</button>
+ <button onclick="nextBox()">NEXT</button>
+</section>
+
+<section class="scene" id="ending">
+ <div class="card">
+  <h1>API, Aakhri Kuch Baatein…</h1>
+  <div class="message">
+API, maine aaj tak na koi best friend banayi hai, na hi kisi ko is tarah behn kaha hai. Na hi main kabhi kisi relationship mein rahi hoon.
+
+Is liye shayad mujhe manana nahi aata. Mere paas woh alfaaz hi nahi hain jin se main aapko mana sakoon.
+
+Lekin meri baat suniye… main aisi nahi hoon jo apne zehan mein kisi ke liye ghalat baat rakh le.
+
+Mujhe nahi pata ke aapko kaise manana hai, kya karna hai… lekin ek baat zaroor kahungi: mera dil hamesha se saaf hai. Main hamesha aapki izzat karungi.
+
+API, agar kabhi main aapko call karoon, toh please lazmi utha lijiyega. Shayad mujhe kuch kehna ho, kuch samjhana ho. Mere paas koi dialogues nahi hain… bas kaash main apni halat aapko samjha sakti, dikha sakti.
+
+Apna khayal rakhiyega.
+
+Aur ek baat, API…
+
+Har insaan ki zindagi ki tasveer ka sirf ek rukh nahi hota, do rukh hote hain. Main andar se jaisi hoon, bahar se bhi waisi hi hoon. Main seedhi aur straightforward hoon, lekin meri zindagi ke baare mein aap sab kuch nahi jaanti.
+
+Bas API… ab mere paas kehne ke liye aur alfaaz nahi hain.
+
+Allah Hafiz. Khuda Hafiz.
+  </div>
+ </div>
+ <button onclick="finalAnimation()">NEXT</button>
+</section>
+
+<section class="scene" id="final">
+ <h1>API RUBAB</h1>
+ <div class="heart" id="heart">❤️</div>
+ <p class="small">Some feelings remain unspoken…</p>
+ <div id="particleName"></div>
+</section>
+
+<script>
+const starBox=document.getElementById("stars");
+
+for(let i=0;i<140;i++){
+ const s=document.createElement("span");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*3+"s";
+ starBox.appendChild(s);
+}
+
+function showScene(id){
+ document.querySelectorAll(".scene").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function start(){
+ const music=document.getElementById("music");
+ music.play().catch(()=>{});
+ showScene("poetry");
+}
+
+function showMenu(){showScene("menu")}
+
+const messages=[
+{
+title:"01 — Kuch Ankahi Haqeeqatein",
+text:`API, har insaan ki zindagi waisi nahi hoti jaisi woh duniya ko nazar aati hai...
+
+Kuch log apne andar bohat se dard chhupaye, sirf apno ki khushi dekhne ke liye jee rahe hote hain.
+
+Lekin API, main kabhi fake nahi thi.
+Maine hamesha apni izzat, apne kirdaar aur apni sachai ko sambhal kar rakha.
+
+Main buri nahi thi, API... bas mere halaat aasaan nahi thay.`
+},
+{
+title:"02 — Meri Khamosh Khwahishein",
+text:`Jab maine university mein admission liya, toh socha tha ke ab bas apni zindagi, apni parhai aur apne maqsad par tawajjo doongi...
+
+Har us cheez se door rahoongi jo mujhe mere raaste se bhatka sakti hai.
+
+Lekin shayad main ye bhool gayi thi ke main bhi ek insaan hoon...
+
+Main bhi bohat kuch seh chuki thi, mera bhi dil chahta tha ke kabhi main bhi khul kar hansoon, khush rahoon aur apni zindagi ke kuch lamhe jee sakoon.
+
+Mere badalte halaat ka matlab ye nahi tha ke main buri ho gayi thi...
+
+Phir aap jaisi achi API mili, jo mujhe samajhti thi.`
+},
+{
+title:"03 — Meri Sachai, Mera Yaqeen",
+text:`API, maine aapse kabhi jhoot nahi bola. Kisi baat ka na batana aur jhoot bolna dono alag cheezein hain.
+
+Maine hamesha sach bataya, chahe mujhe uski wajah se takleef hi kyun na hui ho.
+
+Maine Kami ko acha aur straightforward kaha tha, lekin meri taraf se sirf dosti ki baat thi.
+
+Agar woh dosti nahi rakhna chahta tha toh main kya kar sakti thi?
+
+Maine jo baat Kami tak pohanchayi thi, woh Izza tak kaise pohanchi?
+
+API, meri izzat aur mera kirdaar mere liye bohat ahmiyat rakhta hai.`
+},
+{
+title:"04 — Meri Khamoshi",
+text:`API, agar baat meri izzat aur kirdaar ki ho, toh main kai baar khud peeche hat jaati hoon.
+
+Iska matlab ye nahi ke main jhoot bol rahi thi.
+
+Us message ke baad main kai din tak sochti rahi. Mere DMs mein sirf Kamran tha, aur us se bhi meri bas ek baar baat hui thi. Koi khaas baat nahi hui thi.
+
+Phir itni badi baat aur itni beizzati kaise ho gayi?
+
+Mujhe sab se zyada takleef un messages aur us ilzaam se hui.
+
+Phir aapne mujhe Jemi ke baare mein bataya aur us se ye baat discuss karne ko kaha.
+
+API, maine aapki baat samajh kar hi ye sab socha tha...`
+},
+{
+title:"05 — Meri Niyyat",
+text:`API, jab maine Jemi ko text kiya tha, mera koi ghalat irada nahi tha.
+
+Izza log uski cutting ka mazaaq ura kar mujhe dikhate thay, tab maine bas ek baar usay dekha tha.
+
+Woh shayad racket ya shuttle khelta tha, ya uthata tha, usi se mujhe uske baare mein pata tha.
+
+Lekin API, maine kabhi khud se usay jaanne ki koshish nahi ki, na hi kabhi us par dhyan diya.
+
+Aapko toh sab pata hai, maine us din DP bhi rate nahi ki thi.
+
+Meri taraf se kabhi koi khaas tawajjo ya ghalat niyyat nahi thi, API.`
+},
+{
+title:"06 — Meri Kuch Ankahi Baatein",
+text:`Jemi mera bohat acha dost ban gaya tha, API...
+
+Aapse ye sab kehne mein mujhe hamesha dar lagta tha, kyun ke aap meri dost bhi thi, meri behn bhi aur aaj bhi mere liye API hain.
+
+Main aapko poori baat nahi bataungi, lekin ek baat zaroor kahungi...
+
+University mein admission lene ka mera maqsad shuru se shaadi se bachna tha. Mujhe hamesha shaadi se khauf aata tha.
+
+Mujhe khud bhi andaza nahi tha ke meri Jemi se itni baat hone lagegi. Woh mujhe caring laga tha aur ek acha dost ban gaya tha.
+
+Us din, Khuda ki kasam, main bohat hurt thi. Meri jo halat thi, us mein maine bohat kuch keh diya.
+
+Jab Jemi ne mujhe block kar diya, meri halat pehle hi kharab thi. Main bohat pareshan thi, API, aur us waqt khud ko bhi samajh nahi paa rahi thi.
+
+Aage aapko pata hai kya hua, maine us waqt kitne messages kiye.
+
+Us raat ke baad agla poora din main beemar rahi. Mera mobile baar baar baj raha tha.
+
+Jab aapne call ki, toh mere bhai ko shak ho gaya. Phir unhon ne Jemi ko doosri new ID se bheje gaye mere messages parh liye.
+
+Jis din calls hui thi, usi raat 2 baje mere bhai ne woh messages parh liye thay jo maine Jemi ko kiye thay.
+
+Us waqt shayad Jemi ne usay block kar diya tha, is liye uski ID nazar nahi aa rahi thi, bas Instagram User likha aa raha tha.
+
+Lekin Baber ko pata chal gaya tha ke maine kisi ko messages kiye hain.
+
+Meri ID laptop par thi aur mere mobile ka speaker kharab tha. Jab aapki class chal rahi thi, Baber ne mere WhatsApp ko apne mobile mein scan kar liya tha.
+
+Aap toh mera number block kar chuki thi, is liye maine aapko uske number se message kiya tha.
+
+Mujhe laga shayad Jemi ne aapko sab bata diya hoga. Lekin API, mere andar aapko batane ki himmat nahi thi.
+
+Main khud bhi sharminda thi. Aisa nahi tha ke main hamesha aapse baatein chhupati thi. Sahi waqt aata toh main bata hi deti.
+
+Woh bhi mera dost tha, API… har baat kisi ke saath share karna mere liye aasaan nahi tha.
+
+Lekin apni taraf ki baat main aapko zaroor batati, jab waqt aata aur mujh mein himmat hoti.`
+},
+{
+title:"07 — API, Aap Toh Meri Apni Hain",
+text:`Woh toh naraz ho gaya tha, aapne toh mujhe behn bola tha, dost bhi bola tha, lekin aapne mujhse kuch nahi poocha, poori baat kabhi nahi.
+
+Hamari baat bhi itni nahi hui, aap mujhe thora bohat toh jaanti thi na, samajhti thi; aapne mujhe block kar diya aur main idhar se bhi hurt ho gayi.
+
+API, aapko kya batati main? Aap hi bata dein…
+
+Meri zindagi guzar rahi hai, yehi mere liye bohat badi baat hai.
+
+Main toh un logon se bhi mohabbat karti hoon jo mere saath bura kar jaate hain.
+
+Phir aap toh achi hain, API… aap toh meri dost hain.
+
+Please mujhse raazi ho jaiye na, API…
+
+Main waqai bohat beemar hoon. Yaqeen na aaye toh Dani, Ami ya ghar mein kisi se pooch lijiyega.
+
+API, main toh jaise andar se murda si ho gayi hoon… bas ab kisi tarah din guzar rahe hain.`
+},
+{
+title:"08 — Meri Izzat, Mera Kirdaar",
+text:`API, ab saari baatein chhoriye… bas mujhe ek baat bataiye.
+
+Maine aapko kya dhoka diya? Aapke saath aisa kya bura kiya tha?
+
+API, main har taraf se hurt hoon. Meri zindagi mein itni pareshaniyan hain ke unhein in messages mein bayan karna mere liye mumkin nahi.
+
+Lekin ek baat zaroor bataungi… jab main khud itni hurt thi, toh mujh mein aapka saamna karne ki himmat bhi nahi thi.
+
+Us waqt pehle hi bohat masla chal raha tha. Main aapko poori baat abhi nahi bata sakti, lekin agar kabhi face to face baat hui toh zaroor bataungi.
+
+API, please mere baare mein aisa mat sochiye. Khuda ki qasam, main waisi larki nahi hoon jaisa shayad aap mere baare mein soch rahi hain.
+
+Mera kirdaar mere liye bohat ahmiyat rakhta hai. Main apni izzat aur apni sachai ko kabhi halka nahi samajhti.
+
+Meri kuch baaton ko samajhne se pehle meri poori kahani bhi samajhne ki koshish kijiye.
+
+Bas ek baar meri jagah kharay ho kar sochiye, API…`
+},
+{
+title:"09 — ایک کہانی، جو ابھی باقی ہے",
+text:`ہم کو کس کے غم نے مارا، یہ کہانی پھر سہی
+کس نے توڑا دل ہمارا، یہ کہانی پھر سہی
+
+دل کے لٹنے کا سبب پوچھو نہ سب کے سامنے
+نام آئے گا تمہارا، یہ کہانی پھر سہی
+
+نفرتوں کے تیر کھا کر دوستوں کے شہر میں
+ہم نے کس کس کو پکارا، یہ کہانی پھر سہی
+
+کیا بتائیں پیار کی بازی وفا کی راہ میں
+کون جیتا، کون ہارا، یہ کہانی پھر سہی`
+},
+{
+title:"10 — کچھ آخری اشعار",
+text:`یار بھی راہ کی دیوار سمجھتے ہیں مجھے
+سمجھتا تھا میرے یار سمجھتے ہیں مجھے
+
+نیک لوگوں میں مجھے نیک گنا جاتا ہے
+اور گنہگار گنہگار سمجھتے ہیں مجھے
+
+میں بدلتے ہوئے حالات میں ڈھل جاتا ہوں
+دیکھنے والے اداکار سمجھتے ہیں مجھے
+
+روشنی اہلِ دل کے علاوہ بھی پہنچاتا ہوں
+اس لیے اہلِ دل غدار سمجھتے ہیں مجھے
+
+وہ جو اس دل سے ذرا قریب ہیں، اُن کے لیے ہر طرف موجود ہوں میں
+لیکن جو اس دل کا حصہ ہیں، جس سے یہ دل چلتا ہے
+وہ دل سے باہر سمجھتے ہیں مجھے
+
+میں تو یوں چپ ہوں کہ اندر سے بہت خالی ہوں
+اور یہ لوگ پُراسرار سمجھتے ہیں مجھے
+
+میں تو خود کو بیچنے کو بازار میں آیا ہوں
+اور دکاندار خریدار سمجھتے ہیں مجھے ❤️`
+}
+];
+
+const buttons=document.getElementById("buttons");
+
+messages.forEach((m,i)=>{
+ const b=document.createElement("button");
+ b.textContent="BOX "+(i+1);
+ b.onclick=()=>openBox(i);
+ buttons.appendChild(b);
+});
+
+let current=0;
+
+function openBox(i){
+ current=i;
+ document.getElementById("boxTitle").textContent=messages[i].title;
+ const t=document.getElementById("boxText");
+ t.textContent=messages[i].text;
+ t.className="message"+(i>=8?" urdu":"");
+ showScene("viewer");
+}
+
+function nextBox(){
+ if(current<9)openBox(current+1);
+ else showScene("ending");
+}
+
+/* PARTICLE ANIMATION */
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resize(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+resize();
+window.addEventListener("resize",resize);
+
+function drawParticles(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ particles.forEach(p=>{
+  p.x+=(p.tx-p.x)*0.045;
+  p.y+=(p.ty-p.y)*0.045;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size||2,0,Math.PI*2);
+  ctx.fillStyle=p.color||"#f7a5df";
+  ctx.shadowBlur=12;
+  ctx.shadowColor="#ed69c2";
+  ctx.fill();
+ });
+ requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+function makeHeart(){
+ particles=[];
+ const cx=innerWidth/2;
+ const cy=innerHeight/2;
+ const scale=Math.min(innerWidth/38,innerHeight/45);
+
+ for(let i=0;i<650;i++){
+  const t=Math.random()*Math.PI*2;
+  const x=16*Math.pow(Math.sin(t),3);
+  const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+  const r=Math.sqrt(Math.random());
+  const px=cx+x*scale*r;
+  const py=cy+y*scale*r;
+  particles.push({
+   x:px,y:py,tx:px,ty:py,
+   size:1+Math.random()*2,
+   color:"#f7a5df"
+  });
+ }
+}
+
+function makeTextParticles(word){
+ particles=[];
+ const off=document.createElement("canvas");
+ const o=off.getContext("2d");
+ off.width=700;
+ off.height=180;
+ o.fillStyle="white";
+ o.font="bold 105px Georgia";
+ o.textAlign="center";
+ o.textBaseline="middle";
+ o.fillText(word,350,90);
+
+ const data=o.getImageData(0,0,700,180).data;
+ const scale=Math.min(innerWidth/700,1);
+ const cx=innerWidth/2;
+ const cy=innerHeight/2;
+
+ for(let y=0;y<180;y+=4){
+  for(let x=0;x<700;x+=4){
+   if(data[(y*700+x)*4+3]>120){
+    particles.push({
+     x:Math.random()*innerWidth,
+     y:Math.random()*innerHeight,
+     tx:cx+(x-350)*scale,
+     ty:cy+(y-90)*scale,
+     size:2,
+     color:"#ffd0ed"
+    });
+   }
+  }
+ }
+}
+
+function finalAnimation(){
+ showScene("final");
+ document.getElementById("heart").style.display="none";
+ makeHeart();
+
+ setTimeout(()=>{
+  particles.forEach(p=>{
+   p.tx=Math.random()*innerWidth;
+   p.ty=Math.random()*innerHeight;
+  });
+ },3000);
+
+ setTimeout(()=>{
+  makeTextParticles("RUBAB");
+ },5200);
+}
+</script>
+
+</body>
+  </html>
